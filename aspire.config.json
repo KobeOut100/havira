@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "src/Havira.AppHost/Havira.AppHost.csproj"
+  }
+}

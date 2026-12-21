@@ -1,0 +1,9 @@
+# This project is a verbatim copy of the official `dotnet new aspire-servicedefaults` template
+# (Aspire 13.6.4, net8.0). Keep its code as-is so it can be regenerated/upgraded from the template,
+# and relax the repository-wide rules that the template does not satisfy.
+root = false
+
+[*.cs]
+dotnet_diagnostic.S125.severity = none
+dotnet_diagnostic.IDE0008.severity = none
+dotnet_diagnostic.IDE0053.severity = none

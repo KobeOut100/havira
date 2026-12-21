@@ -1,0 +1,55 @@
+version: '3.4'
+
+services:
+  havira.api:
+    image: ${DOCKER_REGISTRY-}haviraapi
+    container_name: Havira.Api
+    build:
+      context: .
+      dockerfile: src/Havira.Api/Dockerfile
+    depends_on:
+      - havira-db
+
+  havira-db:
+    image: postgres:latest
+    container_name: Havira.Db
+    environment:
+      - POSTGRES_DB=havira
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    volumes:
+      # PostgreSQL 18+ images store versioned data below /var/lib/postgresql.
+      - ./.containers/database:/var/lib/postgresql
+    ports:
+      - 5432:5432
+
+  havira-idp:
+    image: quay.io/keycloak/keycloak:latest
+    container_name: Havira.Identity
+    command: start-dev --import-realm
+    environment:
+      - KEYCLOAK_ADMIN=admin
+      - KEYCLOAK_ADMIN_PASSWORD=admin
+    volumes:
+      - ./.containers/identity:/opt/keycloak/data
+      - ./.files/havira-realm-export.json:/opt/keycloak/data/import/realm.json
+    ports:
+      - 18080:8080
+
+  havira-seq:
+    image: datalust/seq:latest
+    container_name: Havira.Seq
+    environment:
+      - ACCEPT_EULA=Y
+      # Local-only Seq instance: accept ingestion without a login wall.
+      - SEQ_FIRSTRUN_NOAUTHENTICATION=true
+    ports:
+      - 5341:5341
+      - 8081:80
+
+  havira-redis:
+    image: redis:latest
+    container_name: Havira.Redis
+    restart: always
+    ports:
+      - '6379:6379'

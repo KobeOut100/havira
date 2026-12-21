@@ -1,0 +1,96 @@
+# ------------------------------------------------------------------------------
+# Havira — .gitignore
+# Build output, IDE state, local Aspire/Docker runtime artifacts and secrets.
+# Everything needed to build and run the solution stays tracked:
+#   Directory.Build.props / Directory.Packages.props, Havira.slnx, aspire.config.json,
+#   docker-compose*.yml, .editorconfig, appsettings*.json, .files/havira-realm-export.json
+# ------------------------------------------------------------------------------
+
+# ---- .NET build output -------------------------------------------------------
+**/[Bb]in/
+**/[Oo]bj/
+artifacts/
+*.dll
+*.exe
+*.pdb
+*.cache
+*.deps.json
+*.runtimeconfig.json
+*.nuget.g.props
+*.nuget.g.targets
+project.assets.json
+project.nuget.cache
+
+# ---- Visual Studio / Rider / VS Code ----------------------------------------
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.rsuser
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+*.sln.iml
+*.VC.db
+*.VC.opendb
+ipch/
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.tmp
+*.log
+*.psess
+*.vsp
+*.vspx
+*.sap
+
+# ---- ReSharper / Roslyn caches ----------------------------------------------
+.roslyn/
+*.binlog
+.msbuild/
+node_modules/
+
+# ---- Test output -------------------------------------------------------------
+TestResults/
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+*.coveragexml
+coverage*.json
+coverage*.xml
+coverage*.info
+BenchmarkDotNet.Artifacts/
+*.received.*
+
+# ---- NuGet -------------------------------------------------------------------
+*.nupkg
+*.snupkg
+packages/
+.nuget/
+nuget.config.local
+
+# ---- Aspire CLI / DCP local state -------------------------------------------
+.aspire/
+.aspire-modules/
+.dcp/
+*.dcp.json
+
+# ---- Docker Compose local volumes (docker-compose.yml bind mounts) ----------
+.containers/
+
+# ---- Local overrides & secrets ----------------------------------------------
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+secrets.json
+appsettings.*.local.json
+docker-compose.override.local.yml
+
+# ---- OS junk -----------------------------------------------------------------
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+._*

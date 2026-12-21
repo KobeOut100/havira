@@ -1,0 +1,12 @@
+<Project>
+
+  <!-- Inherit the repository-wide settings (target framework, analyzers, warnings as errors) first. -->
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+
+  <!-- Settings that every test project in this folder shares. -->
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+</Project>
